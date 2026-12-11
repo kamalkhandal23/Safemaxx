@@ -1171,7 +1171,12 @@ header.solid .topbar {
   font: 23.84px/1.15 var(--serif);
 }
 .process {
-  background: #fff;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 12%, #d9aa3812, transparent 30%),
+    radial-gradient(ellipse at 92% 70%, #164f850a, transparent 34%),
+    #f8f9f6;
 }
 .steps {
   display: grid;
@@ -1213,6 +1218,160 @@ header.solid .topbar {
 .steps p {
   color: var(--muted);
   font-size: 12.4px;
+}
+.workflow-timeline {
+  position: relative;
+  width: min(990px, 100%);
+  margin: 0 auto;
+  padding: 8px 0;
+  display: grid;
+  gap: 22px;
+  list-style: none;
+}
+.workflow-timeline:before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 2px;
+  content: "";
+  background: linear-gradient(180deg, var(--gold), #8aa8bd 45%, #dce5e8);
+  transform: translateX(-50%);
+}
+.workflow-step {
+  position: relative;
+  width: calc(50% - 38px);
+}
+.workflow-step:nth-child(odd) {
+  margin-right: auto;
+}
+.workflow-step:nth-child(even) {
+  margin-left: auto;
+}
+.workflow-marker {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  right: -56px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #f8f9f6;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #f0c75e;
+  box-shadow: 0 0 0 1px #164f8533;
+  font-size: 10px;
+  font-weight: 800;
+  animation: workflow-pulse 3s ease-in-out infinite;
+}
+.workflow-step:nth-child(even) .workflow-marker {
+  right: auto;
+  left: -56px;
+}
+.workflow-card {
+  min-height: 148px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px solid #e4e9e9;
+  border-radius: 16px;
+  background: #ffffffed;
+  box-shadow: 0 12px 35px #08274709;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.workflow-card:hover {
+  transform: translateY(-4px);
+  border-color: #d7c27f;
+  box-shadow: 0 20px 45px #08274713;
+}
+.workflow-step:nth-child(odd) .workflow-card {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.workflow-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #164f8510;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #edf3f5, #f8f7f0);
+  color: var(--blue);
+}
+.workflow-team {
+  display: inline-block;
+  margin: 1px 0 5px;
+  color: #9a792b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.workflow-card h3 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.workflow-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.workflow-note {
+  position: relative;
+  width: min(990px, 100%);
+  margin: 58px auto 0;
+  padding: 30px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 88% 0, #d9aa3824, transparent 33%),
+    linear-gradient(115deg, #082747, #164f85);
+  box-shadow: 0 22px 55px #0827471c;
+}
+.workflow-note > div {
+  position: relative;
+  z-index: 1;
+}
+.workflow-note > div > span {
+  color: #f0c75e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.workflow-note h3 {
+  margin: 8px 0 4px;
+  color: #fff;
+  font: 26px/1.2 var(--serif);
+}
+.workflow-note p {
+  margin: 0;
+  color: #d2dfe8;
+  font-size: 12px;
+}
+.workflow-note .btn {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+}
+@keyframes workflow-pulse {
+  50% {
+    box-shadow: 0 0 0 6px #164f850d;
+  }
 }
 .scheme-grid {
   display: grid;
@@ -2529,6 +2688,35 @@ footer {
   .steps:before {
     display: none;
   }
+  .workflow-timeline {
+    width: min(620px, 100%);
+    padding-left: 54px;
+  }
+  .workflow-timeline:before {
+    left: 18px;
+    transform: none;
+  }
+  .workflow-step,
+  .workflow-step:nth-child(odd),
+  .workflow-step:nth-child(even) {
+    width: 100%;
+    margin: 0;
+  }
+  .workflow-marker,
+  .workflow-step:nth-child(even) .workflow-marker {
+    right: auto;
+    left: -54px;
+  }
+  .workflow-step:nth-child(odd) .workflow-card {
+    flex-direction: row;
+    text-align: left;
+  }
+  .workflow-note {
+    width: min(620px, 100%);
+    margin-top: 40px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
   .scheme-grid {
     grid-template-columns: 1fr;
   }
@@ -2841,6 +3029,17 @@ footer {
   }
   .steps {
     grid-template-columns: 1fr;
+  }
+  .workflow-card {
+    min-height: 0;
+    padding: 20px;
+    gap: 13px;
+  }
+  .workflow-note {
+    padding: 25px 22px;
+  }
+  .workflow-note h3 {
+    font-size: 23px;
   }
   .closing {
     padding-bottom: 70px;

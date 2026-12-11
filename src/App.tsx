@@ -1292,6 +1292,78 @@ function Home() {
       "Explore ways to support everyday cash-flow needs such as inventory, receivables and operating expenses.",
     ],
   ];
+  const workflowSteps = [
+    {
+      icon: "mail",
+      team: "A warm welcome",
+      title: "Greetings email",
+      description:
+        "We start with a personal welcome email and introduce you to the team that will guide your journey.",
+    },
+    {
+      icon: "funding",
+      team: "Accounts team",
+      title: "Invoice & MOU",
+      description:
+        "Our accounts team sends your invoice and memorandum of understanding, setting out the engagement and next steps.",
+    },
+    {
+      icon: "check",
+      team: "Operations team",
+      title: "Business discovery form",
+      description:
+        "We send you a Google Form to complete. Your answers help us understand your business before we meet.",
+    },
+    {
+      icon: "globe",
+      team: "You + our team",
+      title: "One-to-one online meeting",
+      description:
+        "After we receive your form, we meet online to learn more about your business, its potential and your goals.",
+    },
+    {
+      icon: "chart",
+      team: "Our team",
+      title: "Tailored content report",
+      description:
+        "We prepare a content report around your business and email it to you for review.",
+    },
+    {
+      icon: "shield",
+      team: "Your review",
+      title: "Content approval",
+      description:
+        "Once you approve the content, we move forward and begin developing your pitch deck.",
+    },
+    {
+      icon: "strategy",
+      team: "Our team",
+      title: "Pitch deck development",
+      description:
+        "We create your presentation (PPT), then share it with you to review and approve.",
+    },
+    {
+      icon: "arrow",
+      team: "Your sign-off",
+      title: "Final approval & submission",
+      description:
+        "When everything looks right and you approve the final deck, we proceed with submitting the file.",
+    },
+    {
+      icon: "clock",
+      team: "Every week",
+      title: "Progress update email",
+      description:
+        "We send you a weekly email update, so you know what has moved forward and what comes next.",
+    },
+    {
+      icon: "heart",
+      team: "Next up",
+      title: "Interview grooming & training",
+      description:
+        "After submission, we help you prepare with focused interview grooming and training.",
+    },
+  ] as const;
   return (
     <main>
       <section className="hero">
@@ -1509,23 +1581,44 @@ function Home() {
             label="How we work"
             title={
               <>
-                A clear path to <em>forward momentum.</em>
+                From first hello to <em>ready for what’s next.</em>
               </>
             }
+            text="A transparent, step-by-step journey from onboarding through submission and interview preparation."
           />
-          <div className="steps">
-            {[
-              ["01", "Consultation", "We understand your goals and exact requirement."],
-              ["02", "Planning", "We map the right strategy and documents."],
-              ["03", "Execution", "We coordinate filing and follow-through."],
-              ["04", "Growth Support", "We stay available for future opportunities."],
-            ].map((x) => (
-              <article key={x[0]}>
-                <span>{x[0]}</span>
-                <h3>{x[1]}</h3>
-                <p>{x[2]}</p>
-              </article>
+          <ol className="workflow-timeline" aria-label="Customer journey from onboarding to interview training">
+            {workflowSteps.map((step, index) => (
+              <li
+                className="workflow-step"
+                data-reveal
+                key={step.title}
+                style={{ transitionDelay: `${Math.min(index, 5) * 70}ms` }}
+              >
+                <span className="workflow-marker" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <article className="workflow-card">
+                  <i className="workflow-icon">
+                    <Icon name={step.icon} size={22} />
+                  </i>
+                  <div>
+                    <span className="workflow-team">{step.team}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </div>
+                </article>
+              </li>
             ))}
+          </ol>
+          <div className="workflow-note" data-reveal>
+            <div>
+              <span>YOUR PARTNER, THROUGH EVERY STEP</span>
+              <h3>Clear handoffs. No guesswork.</h3>
+              <p>We keep you in the loop and make sure you know what’s needed at each stage.</p>
+            </div>
+            <Link to="/contact" className="btn gold">
+              Talk to our team <Icon name="arrow" size={17} />
+            </Link>
           </div>
         </div>
       </section>
